@@ -1,0 +1,72 @@
+version: '3.8'
+
+services:
+  # ============================================
+  # CareSync API Service
+  # ============================================
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: caresync-api
+    restart: unless-stopped
+    ports:
+      - '5000:5000'
+    environment:
+      - NODE_ENV=production
+      - PORT=5000
+      - MONGODB_URI=mongodb://mongo:27017/caresync
+      - JWT_SECRET=${JWT_SECRET:-caresync-jwt-secret-production-change-this}
+      - JWT_EXPIRES_IN=1d
+      - JWT_REFRESH_SECRET=${JWT_REFRESH_SECRET:-caresync-refresh-secret-production-change-this}
+      - JWT_REFRESH_EXPIRES_IN=7d
+      - BCRYPT_SALT_ROUNDS=12
+      - EMAIL_HOST=${EMAIL_HOST:-sandbox.smtp.mailtrap.io}
+      - EMAIL_PORT=${EMAIL_PORT:-2525}
+      - EMAIL_USER=${EMAIL_USER:-}
+      - EMAIL_PASS=${EMAIL_PASS:-}
+      - EMAIL_FROM=noreply@caresync.com
+      - RATE_LIMIT_WINDOW_MS=900000
+      - RATE_LIMIT_MAX_REQUESTS=100
+      - FRONTEND_URL=http://localhost:5000
+      - SWAGGER_ENABLED=true
+    volumes:
+      - uploads_data:/app/uploads
+      - logs_data:/app/logs
+    depends_on:
+      mongo:
+        condition: service_healthy
+    networks:
+      - caresync-network
+
+  # ============================================
+  # MongoDB Service
+  # ============================================
+  mongo:
+    image: mongo:7
+    container_name: caresync-mongo
+    restart: unless-stopped
+    ports:
+      - '27017:27017'
+    volumes:
+      - mongo_data:/data/db
+    healthcheck:
+      test: echo 'db.runCommand("ping").ok' | mongosh --quiet
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    networks:
+      - caresync-network
+
+volumes:
+  mongo_data:
+    driver: local
+  uploads_data:
+    driver: local
+  logs_data:
+    driver: local
+
+networks:
+  caresync-network:
+    driver: bridge

@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CareSync - A comprehensive Healthcare Appointment & Patient Management REST API built with Node.js, TypeScript, Express, and MongoDB.">
+  <title>CareSync API - Healthcare Appointment Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <!-- Animated Background -->
+  <div class="bg-grid"></div>
+  <div class="gradient-orb orb-1"></div>
+  <div class="gradient-orb orb-2"></div>
+  <div class="gradient-orb orb-3"></div>
+
+  <!-- Navigation -->
+  <nav class="navbar" id="navbar">
+    <div class="container nav-content">
+      <a href="#" class="logo">
+        <span class="logo-icon">🏥</span>
+        <span class="logo-text">CareSync</span>
+        <span class="logo-badge">API</span>
+      </a>
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#endpoints">Endpoints</a>
+        <a href="#tech-stack">Tech Stack</a>
+        <a href="/api-docs" class="btn btn-primary btn-sm">API Docs →</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero" id="hero">
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-badge animate-fade-in">
+          <span class="pulse-dot"></span>
+          Open Source Healthcare API
+        </div>
+        <h1 class="hero-title animate-slide-up">
+          Healthcare Appointment<br>
+          <span class="gradient-text">Management System</span>
+        </h1>
+        <p class="hero-subtitle animate-slide-up delay-1">
+          A comprehensive RESTful API for managing healthcare appointments, patient records,
+          and doctor schedules. Built with Clean Architecture, SOLID Principles, and enterprise-grade security.
+        </p>
+        <div class="hero-actions animate-slide-up delay-2">
+          <a href="/api-docs" class="btn btn-primary btn-lg">
+            <span>📖</span> Explore API Docs
+          </a>
+          <a href="https://github.com/shroukshaker" class="btn btn-outline btn-lg" target="_blank">
+            <span>⭐</span> View on GitHub
+          </a>
+        </div>
+        <div class="hero-stats animate-fade-in delay-3">
+          <div class="stat">
+            <span class="stat-number">35+</span>
+            <span class="stat-label">API Endpoints</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat">
+            <span class="stat-number">7</span>
+            <span class="stat-label">Modules</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat">
+            <span class="stat-number">3</span>
+            <span class="stat-label">User Roles</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat">
+            <span class="stat-number">100%</span>
+            <span class="stat-label">TypeScript</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-code animate-slide-right delay-2">
+        <div class="code-window">
+          <div class="code-header">
+            <div class="code-dots">
+              <span class="dot dot-red"></span>
+              <span class="dot dot-yellow"></span>
+              <span class="dot dot-green"></span>
+            </div>
+            <span class="code-title">API Response</span>
+          </div>
+          <pre class="code-body"><code>{
+  <span class="code-key">"success"</span>: <span class="code-bool">true</span>,
+  <span class="code-key">"message"</span>: <span class="code-str">"Appointment booked"</span>,
+  <span class="code-key">"data"</span>: {
+    <span class="code-key">"id"</span>: <span class="code-str">"65f2a1b3c4d5e6f7..."</span>,
+    <span class="code-key">"doctor"</span>: {
+      <span class="code-key">"name"</span>: <span class="code-str">"Dr. Ahmed Hassan"</span>,
+      <span class="code-key">"specialization"</span>: <span class="code-str">"Cardiology"</span>
+    },
+    <span class="code-key">"date"</span>: <span class="code-str">"2026-06-15"</span>,
+    <span class="code-key">"startTime"</span>: <span class="code-str">"10:00"</span>,
+    <span class="code-key">"status"</span>: <span class="code-str">"confirmed"</span>,
+    <span class="code-key">"fee"</span>: <span class="code-num">400</span>
+  }
+}</code></pre>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Features Section -->
+  <section class="section" id="features">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge">Features</span>
+        <h2 class="section-title">Enterprise-Grade <span class="gradient-text">Healthcare API</span></h2>
+        <p class="section-subtitle">Built with real-world healthcare requirements in mind</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🔐</div>
+          <h3>Authentication & RBAC</h3>
+          <p>JWT-based auth with refresh tokens, password reset, and role-based access control for Patients, Doctors, and Admins.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📅</div>
+          <h3>Smart Scheduling</h3>
+          <p>Advanced appointment booking with conflict detection, availability management, and automatic slot generation.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🏥</div>
+          <h3>Medical Records</h3>
+          <p>Secure patient medical records with prescriptions, vital signs, lab results, and file attachments.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">⭐</div>
+          <h3>Reviews & Ratings</h3>
+          <p>Patient review system with automatic doctor rating calculation and admin moderation.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🔔</div>
+          <h3>Notifications</h3>
+          <p>In-app and email notifications for appointments, reminders, and system events.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🔍</div>
+          <h3>Advanced Search</h3>
+          <p>Search doctors by specialization, location, rating, and fees with full-text search and pagination.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🛡️</div>
+          <h3>Security First</h3>
+          <p>Helmet, CORS, rate limiting, input validation, and bcrypt password hashing.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📊</div>
+          <h3>Analytics</h3>
+          <p>Admin dashboard APIs with appointment statistics and user management.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Architecture Section -->
+  <section class="section section-dark" id="architecture">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge">Architecture</span>
+        <h2 class="section-title">Clean Architecture & <span class="gradient-text">SOLID Principles</span></h2>
+      </div>
+      <div class="architecture-grid">
+        <div class="arch-card">
+          <div class="arch-letter">S</div>
+          <h3>Single Responsibility</h3>
+          <p>Each file has one job: Controller → HTTP, Service → Business Logic, Repository → Data Access</p>
+        </div>
+        <div class="arch-card">
+          <div class="arch-letter">O</div>
+          <h3>Open/Closed</h3>
+          <p>Notification system is open for extension (email, SMS, push) without modifying existing code</p>
+        </div>
+        <div class="arch-card">
+          <div class="arch-letter">L</div>
+          <h3>Liskov Substitution</h3>
+          <p>Repository interfaces allow swapping MongoDB with any database without affecting services</p>
+        </div>
+        <div class="arch-card">
+          <div class="arch-letter">I</div>
+          <h3>Interface Segregation</h3>
+          <p>Specific DTOs for each operation - CreateDoctorDTO ≠ UpdateDoctorDTO</p>
+        </div>
+        <div class="arch-card">
+          <div class="arch-letter">D</div>
+          <h3>Dependency Inversion</h3>
+          <p>Services depend on repository abstractions, not concrete database implementations</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Endpoints Section -->
+  <section class="section" id="endpoints">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge">Endpoints</span>
+        <h2 class="section-title">API <span class="gradient-text">Endpoints</span></h2>
+        <p class="section-subtitle">35+ RESTful endpoints with full Swagger documentation</p>
+      </div>
+      <div class="endpoints-grid">
+        <div class="endpoint-group">
+          <h3>🔑 Authentication</h3>
+          <div class="endpoint"><span class="method post">POST</span><code>/auth/register</code></div>
+          <div class="endpoint"><span class="method post">POST</span><code>/auth/login</code></div>
+          <div class="endpoint"><span class="method post">POST</span><code>/auth/refresh-token</code></div>
+          <div class="endpoint"><span class="method post">POST</span><code>/auth/forgot-password</code></div>
+          <div class="endpoint"><span class="method post">POST</span><code>/auth/reset-password/:token</code></div>
+          <div class="endpoint"><span class="method get">GET</span><code>/auth/me</code></div>
+        </div>
+        <div class="endpoint-group">
+          <h3>👤 Users</h3>
+          <div class="endpoint"><span class="method get">GET</span><code>/users/profile</code></div>
+          <div class="endpoint"><span class="method patch">PATCH</span><code>/users/profile</code></div>
+          <div class="endpoint"><span class="method patch">PATCH</span><code>/users/avatar</code></div>
+          <div class="endpoint"><span class="method get">GET</span><code>/users</code> <span class="role-badge">Admin</span></div>
+        </div>
+        <div class="endpoint-group">
+          <h3>👨‍⚕️ Doctors</h3>
+          <div class="endpoint"><span class="method get">GET</span><code>/doctors</code> <span class="role-badge public">Public</span></div>
+          <div class="endpoint"><span class="method get">GET</span><code>/doctors/:id</code> <span class="role-badge public">Public</span></div>
+          <div class="endpoint"><span class="method get">GET</span><code>/doctors/:id/available-slots</code></div>
+          <div class="endpoint"><span class="method put">PUT</span><code>/doctors/availability</code></div>
+        </div>
+        <div class="endpoint-group">
+          <h3>📅 Appointments</h3>
+          <div class="endpoint"><span class="method post">POST</span><code>/appointments</code></div>
+          <div class="endpoint"><span class="method get">GET</span><code>/appointments</code></div>
+          <div class="endpoint"><span class="method patch">PATCH</span><code>/appointments/:id/confirm</code></div>
+          <div class="endpoint"><span class="method patch">PATCH</span><code>/appointments/:id/complete</code></div>
+          <div class="endpoint"><span class="method patch">PATCH</span><code>/appointments/:id/cancel</code></div>
+        </div>
+        <div class="endpoint-group">
+          <h3>📋 Medical Records</h3>
+          <div class="endpoint"><span class="method post">POST</span><code>/medical-records</code></div>
+          <div class="endpoint"><span class="method get">GET</span><code>/medical-records</code></div>
+          <div class="endpoint"><span class="method patch">PATCH</span><code>/medical-records/:id</code></div>
+        </div>
+        <div class="endpoint-group">
+          <h3>⭐ Reviews & 🔔 Notifications</h3>
+          <div class="endpoint"><span class="method post">POST</span><code>/reviews</code></div>
+          <div class="endpoint"><span class="method get">GET</span><code>/reviews/doctor/:id</code></div>
+          <div class="endpoint"><span class="method get">GET</span><code>/notifications</code></div>
+          <div class="endpoint"><span class="method patch">PATCH</span><code>/notifications/read-all</code></div>
+        </div>
+      </div>
+      <div class="center-action">
+        <a href="/api-docs" class="btn btn-primary btn-lg">View Full API Documentation →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tech Stack Section -->
+  <section class="section section-dark" id="tech-stack">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge">Tech Stack</span>
+        <h2 class="section-title">Built With <span class="gradient-text">Modern Technologies</span></h2>
+      </div>
+      <div class="tech-grid">
+        <div class="tech-card"><span class="tech-emoji">📘</span><h4>TypeScript</h4><p>Type Safety</p></div>
+        <div class="tech-card"><span class="tech-emoji">🟢</span><h4>Node.js</h4><p>Runtime</p></div>
+        <div class="tech-card"><span class="tech-emoji">⚡</span><h4>Express.js</h4><p>Framework</p></div>
+        <div class="tech-card"><span class="tech-emoji">🍃</span><h4>MongoDB</h4><p>Database</p></div>
+        <div class="tech-card"><span class="tech-emoji">🔑</span><h4>JWT</h4><p>Authentication</p></div>
+        <div class="tech-card"><span class="tech-emoji">📝</span><h4>Swagger</h4><p>API Docs</p></div>
+        <div class="tech-card"><span class="tech-emoji">🧪</span><h4>Jest</h4><p>Testing</p></div>
+        <div class="tech-card"><span class="tech-emoji">🐳</span><h4>Docker</h4><p>Container</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <span class="logo-icon">🏥</span>
+          <span class="logo-text">CareSync</span>
+        </div>
+        <p>Built with ❤️ by <strong>Shrouk Shaker</strong></p>
+        <div class="footer-links">
+          <a href="https://github.com/shroukshaker" target="_blank">GitHub</a>
+          <a href="https://linkedin.com/in/shroukshaker" target="_blank">LinkedIn</a>
+          <a href="/api-docs">API Docs</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/main.js"></script>
+</body>
+</html>
